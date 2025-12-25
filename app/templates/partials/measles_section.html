@@ -1,0 +1,22 @@
+<div class="section">
+  <div class="section-title">Measles Laboratory Test Results</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Interpretation (editable)</h3>
+      <ul>
+        {% for b in measles_notes %}
+          <li>{{ b }}</li>
+        {% endfor %}
+      </ul>
+      <p class="muted small">Uses <code>Province Of Residence</code> + <code>IgM Results</code> in <code>measles_lab.xlsx</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Interactive Chart</h3>
+      <div class="plot">
+        {{ measles_chart_html | safe }}
+      </div>
+    </div>
+  </div>
+</div>

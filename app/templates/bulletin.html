@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+
+  {% include "partials/header_bar.html" %}
+
+  <div class="controls card">
+    <div class="row">
+      <div class="grow">
+        <label class="small">Select Period (Week)</label>
+        <select
+          name="period"
+          hx-get="/bulletin"
+          hx-include="[name='period']"
+          hx-target="#bulletin-body"
+          hx-swap="outerHTML"
+          class="select"
+        >
+          {% for p in periods %}
+            <option value="{{ p }}" {% if p == latest_period %}selected{% endif %}>{{ p }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="small">Data</label>
+        <a class="btn secondary" href="/">Upload/Replace files</a>
+      </div>
+    </div>
+    <p class="muted small">Changing the period reloads the bulletin content.</p>
+  </div>
+
+  <div id="bulletin-body">
+    {% include "partials/summary_block.html" %}
+    {% include "partials/priority_table.html" %}
+    {% include "partials/measles_section.html" %}
+    {% include "partials/maternal_section.html" %}
+  </div>
+
+{% endblock %}

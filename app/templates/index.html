@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="card">
+    <h1>Bulletin Data Upload</h1>
+    <p class="muted">
+      Upload the three files (weekly CSV, measles lab XLSX, maternal deaths XLSX). After upload, you will be redirected to the bulletin page.
+    </p>
+
+    <form action="/upload" method="post" enctype="multipart/form-data" class="form">
+      <label>Weekly data by province (CSV)</label>
+      <input type="file" name="weekly_csv" accept=".csv" required>
+
+      <label>Measles lab (XLSX)</label>
+      <input type="file" name="measles_xlsx" accept=".xlsx" required>
+
+      <label>Maternal deaths (XLSX)</label>
+      <input type="file" name="maternal_xlsx" accept=".xlsx" required>
+
+      <button type="submit" class="btn">Upload and View Bulletin</button>
+    </form>
+
+    {% if datasets_ready %}
+      <hr>
+      <a class="link" href="/bulletin">Datasets already uploaded — go to Bulletin</a>
+    {% endif %}
+  </div>
+{% endblock %}

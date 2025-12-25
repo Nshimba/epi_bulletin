@@ -1,0 +1,22 @@
+<div class="section">
+  <div class="section-title">Maternal Deaths</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Interpretation (editable)</h3>
+      <ul>
+        {% for b in maternal_notes %}
+          <li>{{ b }}</li>
+        {% endfor %}
+      </ul>
+      <p class="muted small">Reads province totals from <code>Maternal deaths.xlsx</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Interactive Chart</h3>
+      <div class="plot">
+        {{ maternal_chart_html | safe }}
+      </div>
+    </div>
+  </div>
+</div>

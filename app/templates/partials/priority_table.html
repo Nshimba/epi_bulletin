@@ -1,0 +1,25 @@
+<div class="section">
+  <div class="section-title">Priority Disease Summary (Auto Table)</div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicator</th>
+          <th>Week Total ({{ latest_period }})</th>
+          <th>Cumulative Total (YTD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in summary_rows %}
+          <tr>
+            <td class="label">{{ r.indicator }}</td>
+            <td class="num">{{ r.week_total }}</td>
+            <td class="num">{{ r.cumulative_total }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted small">Computed from <code>weekly_data_by_province.csv</code> (summed across provinces).</p>
+  </div>
+</div>

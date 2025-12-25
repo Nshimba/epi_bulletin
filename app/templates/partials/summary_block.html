@@ -1,0 +1,27 @@
+<div class="section">
+  <div class="section-title">Summary</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Key Highlights (editable)</h3>
+      <ul>
+        {% for b in key_highlights %}
+          <li>{{ b }}</li>
+        {% endfor %}
+      </ul>
+      <p class="muted small">Placeholders for your narrative.</p>
+    </div>
+
+    <div class="card">
+      <h3>Notifiable Diseases (auto)</h3>
+      <ul>
+        {% for r in summary_rows[:6] %}
+          <li>{{ r.indicator }}: <b>{{ r.week_total }}</b> (week), <b>{{ r.cumulative_total }}</b> (cumulative)</li>
+        {% endfor %}
+      </ul>
+      <div class="plot">
+        {{ top_chart_html | safe }}
+      </div>
+    </div>
+  </div>
+</div>
